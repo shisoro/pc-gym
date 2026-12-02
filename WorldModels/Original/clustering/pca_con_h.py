@@ -1,6 +1,7 @@
 
 import glob
 import numpy as np
+import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 
 def main():
@@ -59,6 +60,64 @@ def main():
     for threshold in [0.8, 0.9, 0.95]:
         n = np.searchsorted(cumulative_ratio, threshold) + 1
         print(f"累積寄与率{threshold:.0%}に必要な次元数: {n}")
+
+    # --- 累積寄与率のグラフ ---
+        
+    # 主成分数（1〜32）
+    components = np.arange(1, len(cumulative_ratio) + 1)
+
+    plt.figure(figsize=(10, 6))
+
+    # 累積寄与率をプロット
+    plt.plot(
+        components,
+        cumulative_ratio,
+        marker="o",
+        markersize=4,
+        label="Cumulative Explained Variance"
+    )
+
+    # 累積寄与率80%, 90%, 95%の補助線
+    for threshold in [0.8, 0.9, 0.95]:
+
+        n = np.searchsorted(cumulative_ratio, threshold) + 1
+
+        plt.axhline(
+            y=threshold,
+            linestyle="--",
+            alpha=0.6
+        )
+
+        plt.axvline(
+            x=n,
+            linestyle=":",
+            alpha=0.6
+        )
+
+        plt.scatter(n, cumulative_ratio[n-1], s=60, zorder=5)
+
+        plt.annotate(
+            f"{threshold:.0%}: {n} PCs",
+            xy=(n, cumulative_ratio[n-1]),
+            xytext=(8, -18),
+            textcoords="offset points"
+        )
+
+    # 軸の設定
+    plt.xlabel("Number of Principal Components")
+    plt.ylabel("Cumulative Contribution Ratio")
+    plt.title("PCA Cumulative Explained Variance with h_t")
+
+    plt.xticks(components)
+    plt.yticks(np.arange(0, 1.01, 0.1))
+    plt.ylim(0, 1.05)
+    plt.xlim(1, 32)
+
+    plt.grid(False, alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+
+    plt.show()
 
         
 if __name__ == "__main__":

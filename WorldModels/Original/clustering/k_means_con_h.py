@@ -119,7 +119,7 @@ def main():
     # NRのグラフ作成
     ax.plot(x, y3, label='red', color='red', linestyle='-', marker='o')
 
-    ax.set_title('Silhouette Score(h_dim = 15)')
+    ax.set_title('Silhouette Score(con_h_dim = 15)')
     ax.set_xlabel('k')
     ax.set_ylabel('Score')
 
