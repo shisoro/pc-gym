@@ -37,7 +37,7 @@ def load_rnn_data(sequence_length):
                 f"状態と行動の数が一致しません: {file}"
             )
 
-        # エピソード内で時系列を分割
+        # エピソード内で時系列を分割（連続する11時刻分の潜在変数と10時刻分の行動を用意する）
         # 他のエピソードとの境界はまたがない
         for start in range(
             0,
@@ -85,7 +85,7 @@ def main():
 
     dataset = (
         dataset
-        .shuffle(buffer_size=len(z)) # 時系列サンプルの順番をランダムに並び替える
+        .shuffle(buffer_size=len(z)) # 時系列サンプル（全エピソード内の各ステップ）の順番をランダムに並び替える
         .batch(config.batch_size) 
         .prefetch(tf.data.AUTOTUNE)
     )
@@ -121,6 +121,7 @@ def main():
 
     os.makedirs("models", exist_ok=True)
 
+    # MDN-RNNの学習
     for epoch in range(epochs):
 
         total_loss = 0.0
