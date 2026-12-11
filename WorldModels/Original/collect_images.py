@@ -70,8 +70,8 @@ def collect_episode(env, rng, max_steps=1000):
 
 
 def main():
-
-    num_episodes = 10
+    # シード値42で1000ステップのシミュレーションデータを10エピソード用意する
+    num_episodes = 10   
     max_steps = 1000
     seed = 42
 

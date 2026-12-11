@@ -16,7 +16,7 @@ class _MDNRNN(keras.Model):
         ## NNの層を生成 + インスタンス変数として保持 + オプション設定
         self.lstm_layer = kl.LSTM(
             config.rnn_units, # LSTMが保持する情報の次元数　隠れ状態・セル状態(256)
-            return_sequences=True, 
+            return_sequences=True, # Trueなら全時刻の隠れ状態が出力される
             return_state=True
         )
 
@@ -31,7 +31,7 @@ class _MDNRNN(keras.Model):
         # z + action  (32,10,32) + (32,10,3) = (32,10,35)   ## 入力と行動を統合して一つの入力データにする
         x = tf.concat([z, actions], axis=-1)     # axis=-1は最後の軸
 
-        # LSTMの実行    x:各時刻の隠れ状態(32,10,256) h:最終時刻の隠れ状態(32,256) c:最終時刻のセル状態
+        # LSTMの実行    x:全時刻の隠れ状態(32,10,256) h:最終時刻の隠れ状態(32,256) c:最終時刻のセル状態
         x, h, c = self.lstm_layer(
             x, 
             initial_state=hidden_state,
